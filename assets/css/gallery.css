@@ -1,0 +1,152 @@
+/* 展馆页样式 —— 手机优先，跟回忆录同一套配色语言 */
+:root{
+  --main:#FF7C9C;
+  --main-deep:#E8557A;
+  --main-soft:#FFD9E2;
+  --cream:#FFD79A;
+  --lilac:#C3AEF5;
+  --mint:#9ED9C4;
+  --ink:#5A4038;
+  --ink-soft:#9C7A72;
+  --paper:#FFF8F4;
+  --bg:#FFF3EE;
+  --radius:22px;
+  --shadow:0 10px 30px rgba(232,133,155,.18);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75;overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 12% 8%,rgba(255,215,154,.32),transparent 42%),
+    radial-gradient(circle at 88% 4%,rgba(195,174,245,.26),transparent 40%),
+    radial-gradient(circle at 50% 100%,rgba(158,217,196,.20),transparent 46%);
+  background-attachment:fixed;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.3;letter-spacing:.5px}
+p{margin:0}
+
+/* 漂浮装饰 */
+.g-blob{position:fixed;border-radius:50%;filter:blur(46px);opacity:.5;pointer-events:none;z-index:0}
+.g-blob-a{width:230px;height:230px;background:var(--main-soft);top:-70px;left:-70px}
+.g-blob-b{width:190px;height:190px;background:rgba(195,174,245,.5);top:36%;right:-80px}
+.g-blob-c{width:210px;height:210px;background:rgba(158,217,196,.45);bottom:8%;left:-90px}
+
+.g-top,.g-hero,.g-sec,.g-foot{position:relative;z-index:1}
+
+/* 顶栏 */
+.g-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:12px 18px;background:rgba(255,243,238,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(232,133,155,.14)}
+.g-logo{font-size:14px;font-weight:700;color:var(--main-deep);letter-spacing:.6px}
+.g-top-cta{font-size:13px;font-weight:700;color:#fff;background:var(--main);padding:7px 15px;border-radius:999px;
+  box-shadow:0 5px 14px rgba(232,85,122,.28)}
+
+/* Hero */
+.g-hero{padding:44px 20px 10px;text-align:center}
+.g-kicker{display:inline-block;font-size:12px;font-weight:700;color:var(--main-deep);background:#fff;
+  border:1.5px dashed var(--main);padding:5px 14px;border-radius:999px;margin-bottom:18px}
+.g-hero h1{font-size:31px;font-weight:800;letter-spacing:1px}
+.g-hl{position:relative;color:var(--main-deep)}
+.g-hl::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:9px;background:rgba(255,215,154,.7);
+  border-radius:6px;z-index:-1}
+.g-sub{margin-top:16px;font-size:14.5px;color:var(--ink-soft)}
+.g-hero-btns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.g-btn{display:inline-block;font-size:14.5px;font-weight:700;padding:12px 24px;border-radius:999px;transition:transform .18s}
+.g-btn:active{transform:scale(.96)}
+.g-btn-main{background:linear-gradient(135deg,var(--main),var(--main-deep));color:#fff;box-shadow:0 8px 20px rgba(232,85,122,.32)}
+.g-btn-ghost{background:#fff;color:var(--main-deep);border:1.5px solid var(--main-soft)}
+
+.g-hero-phone{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.g-phone{width:190px;height:388px;background:#1b1414;border-radius:30px;padding:9px;position:relative;
+  box-shadow:0 22px 46px rgba(120,70,90,.30);transform:rotate(-2.5deg)}
+.g-phone-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:66px;height:14px;
+  background:#1b1414;border-radius:0 0 11px 11px;z-index:2}
+.g-phone-screen{width:100%;height:100%;border-radius:22px;overflow:hidden;background:#fff;position:relative}
+.g-phone-note{font-size:12px;color:var(--ink-soft)}
+
+/* 通用区块 */
+.g-sec{padding:52px 18px}
+.g-sec-head{text-align:center;margin-bottom:26px}
+.g-sec-kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2.4px;color:var(--main);
+  background:rgba(255,255,255,.75);padding:4px 12px;border-radius:999px}
+.g-sec-head h2{margin-top:11px;font-size:23px;font-weight:800}
+.g-sec-head p{margin-top:9px;font-size:13.5px;color:var(--ink-soft)}
+
+/* 主题卡 */
+.g-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.g-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;transition:transform .2s}
+.g-card:active{transform:scale(.975)}
+.g-card-bg{position:relative;aspect-ratio:3/4;background-size:cover;background-position:center 32%}
+.g-card-emoji{position:absolute;top:9px;left:9px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);
+  display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.g-card-badge{position:absolute;bottom:8px;right:8px;font-size:11px;font-weight:700;color:#fff;
+  background:rgba(0,0,0,.42);backdrop-filter:blur(6px);padding:3px 9px;border-radius:999px}
+.g-card-body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:3px;flex:1}
+.g-card-body h3{font-size:14px;font-weight:800}
+.g-card-body p{font-size:11.5px;color:var(--ink-soft);line-height:1.5;flex:1}
+.g-more{margin-top:6px;font-size:12px;font-weight:700;color:var(--main-deep)}
+
+/* 步骤 */
+.g-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
+.g-steps li{background:#fff;border-radius:var(--radius);padding:20px 18px 18px 62px;position:relative;box-shadow:var(--shadow)}
+.g-step-no{position:absolute;left:17px;top:19px;width:33px;height:33px;border-radius:50%;
+  background:linear-gradient(135deg,var(--main),var(--main-deep));color:#fff;display:flex;align-items:center;
+  justify-content:center;font-weight:800;font-size:16px}
+.g-steps h3{font-size:15.5px;font-weight:800}
+.g-steps p{margin-top:5px;font-size:13px;color:var(--ink-soft)}
+
+/* 价格 */
+.g-plans{display:flex;flex-direction:column;gap:13px}
+.g-plan{background:#fff;border-radius:var(--radius);padding:22px 20px;box-shadow:var(--shadow);position:relative;border:2px solid transparent}
+.g-plan-hot{border-color:var(--main);background:linear-gradient(180deg,#fff,rgba(255,240,244,.75))}
+.g-plan-tag{position:absolute;top:-11px;right:16px;background:var(--main);color:#fff;font-size:11px;font-weight:800;
+  padding:3px 12px;border-radius:999px}
+.g-plan-hot .g-plan-tag{background:linear-gradient(135deg,var(--main),var(--main-deep))}
+.g-plan-price{font-size:34px;font-weight:800;color:var(--main-deep);line-height:1.1}
+.g-plan-price span{font-size:14px;font-weight:700;color:var(--ink-soft);margin-left:4px}
+.g-plan-sub{margin-top:6px;font-size:13px;color:var(--ink-soft)}
+.g-plan ul{margin:14px 0 0;padding-left:18px;font-size:13px;color:var(--ink)}
+.g-plan li{margin-bottom:5px}
+
+.g-cta{margin-top:22px;background:linear-gradient(135deg,#fff,rgba(255,224,232,.7));border-radius:var(--radius);
+  padding:26px 20px;text-align:center;box-shadow:var(--shadow)}
+.g-cta-txt{font-size:17px;font-weight:800}
+.g-cta-btns{margin-top:14px}
+.g-cta-note{margin-top:12px;font-size:12px;color:var(--ink-soft)}
+
+/* FAQ */
+.g-faq{display:flex;flex-direction:column;gap:10px}
+.g-faq details{background:#fff;border-radius:16px;padding:14px 17px;box-shadow:var(--shadow)}
+.g-faq summary{font-size:14.5px;font-weight:700;cursor:pointer;list-style:none;position:relative;padding-right:22px}
+.g-faq summary::-webkit-details-marker{display:none}
+.g-faq summary::after{content:"＋";position:absolute;right:2px;top:-2px;color:var(--main);font-size:17px}
+.g-faq details[open] summary::after{content:"－"}
+.g-faq details p{margin-top:9px;font-size:13px;color:var(--ink-soft)}
+
+/* 页脚 */
+.g-foot{padding:34px 20px 46px;text-align:center}
+.g-foot-brand{font-size:14px;font-weight:800;color:var(--main-deep)}
+.g-foot-note{margin-top:10px;font-size:11.5px;color:var(--ink-soft);line-height:1.7}
+
+@media (min-width:600px){
+  .g-hero h1{font-size:42px}
+  .g-sec{padding:70px 24px}
+  .g-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .g-plans{flex-direction:row;align-items:stretch}
+  .g-plan{flex:1}
+  .g-phone{width:214px;height:436px}
+}
+@media (min-width:900px){
+  .g-grid{grid-template-columns:repeat(4,1fr)}
+  .g-hero{padding-top:64px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}

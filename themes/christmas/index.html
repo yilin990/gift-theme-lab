@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#12281F">
+<meta name="description" content="冬天最好的礼物，是有人在等你">
+<title>小满 · 圣诞回忆录</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+:root{
+  --main: #E4553F;
+  --main-deep: #B93A28;
+  --main-soft: #F6DCCB;
+  --cream: #F3D9A4;
+  --lilac: #7FA98C;
+  --mint: #CDE3D2;
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+</head>
+<body data-motion="snow" data-theme-id="christmas" data-dark="1">
+
+<div class="progress" id="progress"><span id="progressBar"></span></div>
+
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+<div class="bg-veil" aria-hidden="true"></div>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<header class="topbar">
+  <span class="topbar-dot"></span>
+  <span>小满 · 25 岁的冬天</span>
+  <span class="topbar-dot"></span>
+</header>
+
+<main>
+
+<section class="hero" id="top">
+  <div class="hero-balloons" aria-hidden="true">
+        <div class="balloon b1">🎄</div>
+    <div class="balloon b2">⛄</div>
+    <div class="balloon b3">🎁</div>
+    <div class="balloon b4">🔔</div>
+
+  </div>
+
+  <p class="hero-date">2026 · 12 · 25</p>
+  <h1 class="hero-name">小满</h1>
+  <p class="hero-age"><span class="num">25</span> 岁的冬天</p>
+  <p class="hero-sub">给冬天的第一份礼物</p>
+
+    <div class="hero-cake feat-gift">
+    <div class="cake-photo"><img src="assets/photos/s09.jpg" alt="小满和圣诞的灯树"><span class="feat-badge">🎄</span><button class="candle gift" id="heroCandle" aria-label="互动"><span class="flame">🎁</span></button></div>
+    <p class="cake-tip" id="cakeTip">点一下，拆礼物 ✦</p>
+  </div>
+
+  <a class="scroll-hint" href="#letter">
+    <span>往下滑</span>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </a>
+</section>
+
+<section class="sec sec-intro reveal">
+  <div class="card-paper">
+    <span class="tag">序</span>
+    <h2>冬天有你在</h2>
+    <p class="lead">12 月 25 日。窗外下着不大不小的雪。</p>
+    <p class="">这一年过得很快，快到我们差点忘了谢一次对方。可这一年里最暖的几件事，恰好都跟冬天有关。</p>
+    <p class="">有人记得你说过想吃哪家店的火锅；有人下雨天给你送伞；有人只在朋友圈点了个赞，第二天却真的来了。</p>
+    <p class="lead">这些，都值得记下来。</p>
+    <p class="sign">—— 一个朋友，写于平安夜</p>
+  </div>
+</section>
+
+<section class="sec sec-letter reveal" id="letter">
+  <div class="section-head">
+    <span class="kicker">CHAPTER 01</span>
+    <h2>写给这一年的最后</h2>
+    <p class="sub">有些话，适合在年末说</p>
+  </div>
+
+  <div class="letter-card">
+    <div class="letter-cake">
+      <img src="assets/photos/s06.jpg" alt="写给冬天的你">
+    </div>
+    <div class="letter-body" id="letterBody">
+      <p class="l-line l-title">♡ 致 · 冬天的你</p>
+      <p class="l-line ">小满：</p>
+      <p class="l-line ">这一年你过得不容易，</p>
+      <p class="l-line ">我知道。</p>
+      <p class="l-line ">所以这个冬天，</p>
+      <p class="l-line ">想让你知道一件很小的事——</p>
+      <p class="l-line l-gap">有人在，一直都在。</p>
+      <p class="l-line l-quote">「愿你被这世界温柔以待。」</p>
+      <p class="l-line l-end">圣诞快乐。</p>
+    </div>
+    <p class="letter-note">有些话适合在年末说。</p>
+  </div>
+</section>
+
+<section class="sec sec-deck reveal" id="album">
+  <div class="section-head">
+    <span class="kicker">CHAPTER 02</span>
+    <h2>这一年，一起过冬</h2>
+    <p class="sub">左右滑动翻页 · 点一下照片翻到背面看我的话</p>
+  </div>
+
+  <div class="deck-wrap">
+    <div class="deck-viewport">
+      <div class="deck" id="deck"></div>
+    </div>
+    <button class="nav-btn nav-prev" id="prevBtn" aria-label="上一张">‹</button>
+    <button class="nav-btn nav-next" id="nextBtn" aria-label="下一张">›</button>
+  </div>
+
+  <div class="deck-meta">
+    <span id="deckCount">01 / 20</span>
+    <div class="deck-dots" id="deckDots"></div>
+  </div>
+  <p class="deck-tip">💡 点照片 = 翻面看文案　·　左右滑 = 换一张</p>
+</section>
+
+<section class="sec sec-world reveal" id="world">
+  <div class="section-head">
+    <span class="kicker">CHAPTER 03</span>
+    <h2>她的世界</h2>
+    <p class="sub">几个切面，拼成一个完整的人</p>
+  </div>
+
+  <div class="chips" id="chips">
+    <button class="chip active" data-cat="all">全部</button>
+      <button class="chip active" data-cat="暖光">暖光</button>
+    <button class="chip" data-cat="礼物">礼物</button>
+    <button class="chip" data-cat="美食">美食</button>
+    <button class="chip" data-cat="日常">日常</button>
+  </div>
+
+  <div class="grid" id="worldGrid"></div>
+</section>
+
+<section class="sec sec-wish reveal" id="wish">
+  <div class="section-head">
+    <span class="kicker">CHAPTER 04</span>
+    <h2>圣诞愿望墙</h2>
+    <p class="sub">写下你的愿望，它会留在这个页面上</p>
+  </div>
+
+  <div class="wish-box">
+    <textarea id="wishInput" rows="3" maxlength="80" placeholder="比如：想要一个热的姜茶和拥抱 ☕"></textarea>
+    <div class="wish-row">
+      <input id="wishName" type="text" maxlength="12" placeholder="署名（可不填）">
+      <button class="btn btn-main" id="wishBtn">贴上墙 ✦</button>
+    </div>
+  </div>
+
+  <div class="wish-wall" id="wishWall"></div>
+</section>
+
+<section class="sec sec-letterbox reveal" id="message">
+  <div class="section-head">
+    <span class="kicker">CHAPTER 05</span>
+    <h2>想对你说的话</h2>
+    <p class="sub">这里可以写，也可以直接说给她听</p>
+  </div>
+
+  <div class="msg-box">
+    <textarea id="msgInput" rows="4" maxlength="120" placeholder="小满，这句圣诞快乐我想当面说，但你总要装作不在意，所以我写在这里——"></textarea>
+    <div class="wish-row">
+      <button class="btn btn-ghost" id="copyBtn">复制这段话</button>
+      <button class="btn btn-main" id="msgBtn">收进信箱 ✉</button>
+    </div>
+  </div>
+  <div class="msg-wall" id="msgWall"></div>
+</section>
+
+<section class="sec sec-end reveal" id="end">
+  <div class="end-wrap">
+    <p class="end-big">圣诞快乐</p>
+    <p class="end-line">愿你被这世界温柔以待。</p>
+    <p class="end-sub">圣诞快乐，小满。<br>愿你被这世界温柔以待。</p>
+    <div class="end-actions">
+      <button class="btn btn-main" id="replayBtn">再看一遍 ↺</button>
+      <a class="btn btn-ghost" href="#top">回到开头 ↑</a>
+    </div>
+    <p class="end-sign">2026.12.25　·　一个朋友</p>
+  </div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+</section>
+
+</main>
+
+<div class="floating-tools">
+  <button class="tool" id="themeBtn" aria-label="换配色" title="换配色">🎨</button>
+  <button class="tool" id="bgBtn" aria-label="换背景" title="换背景">🖼</button>
+  <button class="tool" id="musicBtn" aria-label="生日歌" title="生日歌">🎵</button>
+</div>
+
+<div class="skin-panel" id="skinPanel" hidden>
+  <div class="skin-head">
+    <span class="skin-title">换个样子</span>
+    <button class="skin-close" id="skinClose" aria-label="关闭">✕</button>
+  </div>
+  <div class="skin-bgs" id="skinBgs"></div>
+  <p class="skin-note">💡 背景可替换 · 换好之后就是你自己的风格了</p>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a href="#top" data-nav="top">开场</a>
+  <a href="#letter" data-nav="letter">时光信</a>
+  <a href="#album" data-nav="album">相册</a>
+  <a href="#world" data-nav="world">世界</a>
+  <a href="#wish" data-nav="wish">许愿</a>
+  <a href="#message" data-nav="message">留言</a>
+</nav>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
