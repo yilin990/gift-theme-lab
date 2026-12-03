@@ -11,7 +11,7 @@ var $$ = function (s, c) { return Array.prototype.slice.call((c || document).que
 var PHOTOS = [{"src": "s05.jpg", "cat": "甜品", "short": "蜡烛是她自己点的", "text": "灯一关，蜡烛开始许愿。\n许愿这件事，\n她每年都很认真。"}, {"src": "s06.jpg", "cat": "软乎", "short": "抱着一团软，眼神里有光", "text": "毛茸茸的东西，\n是给自己留的力气。"}, {"src": "s01.jpg", "cat": "出游", "short": "春天来的时候，她比樱花还准时", "text": "那天抬头，\n是一整树粉色的天空。"}, {"src": "s07.jpg", "cat": "日常", "short": "认真吃饭的人，运气不会太差", "text": "这顿别急，\n后面还有很多顿。"}, {"src": "s03.jpg", "cat": "日常", "short": "一杯咖啡，一本书，一整个下午", "text": "安静下来的小满，\n也很有力量。"}, {"src": "s02.jpg", "cat": "追光", "short": "灯亮起来的那一刻，她在发光", "text": "她从来都是那个\n敢在最黑的地方举手的人。"}, {"src": "s10.jpg", "cat": "日常", "short": "簪花一支，把春天别在头发上", "text": "好看的人很多，\n敢这么打扮自己的，不多。"}, {"src": "s04.jpg", "cat": "出游", "short": "城市的夜，替她亮过一次灯", "text": "有些城市好看，\n是因为她在。"}];
 var SUBJECT = "小满";
 var MOTION = "confetti";
-var BACKGROUNDS = "[{\"src\": \"assets/bg/birthday-1.jpg\", \"label\": \"草莓奶油\"}, {\"src\": \"assets/bg/birthday-2.jpg\", \"label\": \"彩旗派对\"}]";
+var BACKGROUNDS = [{"src": "assets/bg/birthday-1.jpg", "label": "彩旗蛋糕"}, {"src": "assets/bg/birthday-2.jpg", "label": "粉霞星光"}];
 var FEATURE_TYPE = "cake";
 var FEATURE_DONE = "愿望收到啦 ✦";
 
@@ -490,6 +490,7 @@ endIO.observe($('#end'));
   var layer = $('#bgLayer'), btn = $('#bgBtn'), panel = $('#skinPanel'), wrap = $('#skinBgs');
   if (!layer) return;
   var list = BACKGROUNDS || [];
+  if (typeof list === 'string') { try { list = JSON.parse(list); } catch (e) { list = []; } }  /* BACKGROUNDS 曾被写成字符串，list.forEach 直接抛错，背景切换整个是死的 */
   var idx = 0;
   try { var s = localStorage.getItem('pg_bg_tpl-birthday'); if (s !== null) idx = s | 0; } catch (e) {}
   if (!list.length) { if (btn) btn.style.display = 'none'; return; }
@@ -497,6 +498,8 @@ endIO.observe($('#end'));
   function apply (i) {
     idx = ((i % list.length) + list.length) % list.length;
     layer.style.backgroundImage = "url('" + list[idx].src + "')";
+    layer.classList.add('on');   /* 不加 on，背景层永远透明 —— 换了等于没换 */
+    layer.classList.add('on');   /* 真凶：不加 on，背景层永远透明 —— 换了等于没换 */
     document.body.setAttribute('data-bg', idx);
     try { localStorage.setItem('pg_bg_tpl-birthday', idx); } catch (e) {}
     if (wrap) {
@@ -515,6 +518,55 @@ endIO.observe($('#end'));
     });
   }
   apply(idx);
+
+  /* ---------- 用自己的照片当背景（真·可替换） ---------- */
+  var BGKEY = 'pg_bg_tpl-birthday';
+  function setCustomBg (dataUrl) {
+    layer.style.backgroundImage = "url('" + dataUrl + "')";
+    layer.classList.add('on');
+    document.body.setAttribute('data-bg', 'custom');
+    $$('.bg-chip', wrap).forEach(function (el) { el.classList.remove('on'); });
+    var up = wrap.querySelector('.bg-chip-up'); if (up) up.classList.add('on');
+  }
+  function pushCustomChip () {
+    var up = document.createElement('button');
+    up.className = 'bg-chip bg-chip-up' + (document.body.getAttribute('data-bg') === 'custom' ? ' on' : '');
+    up.innerHTML = '<span class="bg-thumb bg-thumb-up">＋</span>' +
+                  '<span class="bg-chip-label">用我自己的照片</span>';
+    up.addEventListener('click', function () {
+      var f = document.createElement('input');
+      f.type = 'file'; f.accept = 'image/*';
+      f.onchange = function () {
+        var file = f.files && f.files[0]; if (!file) return;
+        var fr = new FileReader();
+        fr.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var W = 1080, H = 1920;
+            var c = document.createElement('canvas');
+            var s = Math.max(W / img.width, H / img.height);
+            c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+            var g = c.getContext('2d');
+            g.fillStyle = '#f6efe9'; g.fillRect(0, 0, c.width, c.height);
+            g.drawImage(img, (c.width - W) / 2, (c.height - H) / 2, W, H);
+            var data = '';
+            try { data = c.toDataURL('image/jpeg', 0.82); } catch (e) { return; }
+            try { localStorage.setItem('pg_bgup_' + BGKEY, data); } catch (e) {}
+            setCustomBg(data);
+          };
+          img.src = fr.result;
+        };
+        fr.readAsDataURL(file);
+      };
+      f.click();
+    });
+    wrap.appendChild(up);
+  }
+  if (wrap) pushCustomChip();
+  try {
+    var savedUp = localStorage.getItem('pg_bgup_' + BGKEY);
+    if (savedUp) setCustomBg(savedUp);
+  } catch (e) {}
 
   if (btn && panel) {
     btn.addEventListener('click', function () { panel.hidden = !panel.hidden; });
